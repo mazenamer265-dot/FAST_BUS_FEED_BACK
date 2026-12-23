@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FAST BUS — تقييم الخدمة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <header class="topbar">
+        <div class="brand-box">
+            <span class="brand-badge">FB</span>
+            <div>
+                <h1 class="brand-title">FAST BUS</h1>
+                <p class="brand-sub">بوابة تقييم الخدمة وملاحظات الركاب</p>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <button type="button" id="tab-form-btn" class="nav-btn active">نموذج التقييم</button>
+            <button type="button" id="tab-admin-btn" class="nav-btn">لوحة التحكم</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- ==================== صفحة التقييم ==================== -->
+        <section id="page-form">
+            <div class="card">
+                <div class="card-head">
+                    <h2>شاركنا تقييمك</h2>
+                    <p>رأيك بيساعدنا نطور الخدمة والمواعيد في FAST BUS يومياً</p>
+                </div>
+
+                <form id="feedback-form">
+                    <div class="field-group">
+                        <label for="fb-role">مين بيقيمنا ؟ *</label>
+                        <select id="fb-role" required></select>
+                    </div>
+
+                    <div class="two-cols">
+                        <div class="field-group">
+                            <label for="fb-name">الاسم ثلاثي *</label>
+                            <input type="text" id="fb-name" placeholder="اكتب الاسم ثلاثي (ولي الأمر: كتابة اسم الطالب)" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="fb-phone">رقم التليفون *</label>
+                            <input type="tel" id="fb-phone" placeholder="01xxxxxxxxx" dir="ltr" required>
+                        </div>
+                    </div>
+
+                    <div class="two-cols">
+                        <div class="field-group">
+                            <label for="fb-college">الكلية *</label>
+                            <select id="fb-college" required></select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="fb-year">الفرقة *</label>
+                            <select id="fb-year" required></select>
+                        </div>
+                    </div>
+
+                    <div class="two-cols">
+                        <div class="field-group">
+                            <label for="fb-subscription">الاشتراك *</label>
+                            <select id="fb-subscription" required></select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="fb-route">الخط *</label>
+                            <select id="fb-route" required></select>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- تقييم 1: مشرف الخط -->
+                    <div class="rating-block">
+                        <div class="rating-head">
+                            <h3>1. مشرف الخط *</h3>
+                            <span id="label-supervisor" class="rating-label">اختر من 1 إلى 5 نجوم</span>
+                        </div>
+                        <div class="stars-row" data-target="supervisor">
+                            <button type="button" class="star-btn" data-val="1">★</button>
+                            <button type="button" class="star-btn" data-val="2">★</button>
+                            <button type="button" class="star-btn" data-val="3">★</button>
+                            <button type="button" class="star-btn" data-val="4">★</button>
+                            <button type="button" class="star-btn" data-val="5">★</button>
+                        </div>
+                        <textarea id="note-supervisor" rows="2" placeholder="ملاحظات عن مشرف الخط (اختياري)..."></textarea>
+                    </div>
+
+                    <!-- تقييم 2: التزام المواعيد -->
+                    <div class="rating-block">
+                        <div class="rating-head">
+                            <h3>2. التزام المواعيد *</h3>
+                            <span id="label-punctuality" class="rating-label">اختر من 1 إلى 5 نجوم</span>
+                        </div>
+                        <div class="stars-row" data-target="punctuality">
+                            <button type="button" class="star-btn" data-val="1">★</button>
+                            <button type="button" class="star-btn" data-val="2">★</button>
+                            <button type="button" class="star-btn" data-val="3">★</button>
+                            <button type="button" class="star-btn" data-val="4">★</button>
+                            <button type="button" class="star-btn" data-val="5">★</button>
+                        </div>
+                        <textarea id="note-punctuality" rows="2" placeholder="ملاحظات عن التزام المواعيد (اختياري)..."></textarea>
+                    </div>
+
+                    <!-- تقييم 3: تقييم الباصات -->
+                    <div class="rating-block">
+                        <div class="rating-head">
+                            <h3>3. تقييم الباصات *</h3>
+                            <span id="label-bus" class="rating-label">اختر من 1 إلى 5 نجوم</span>
+                        </div>
+                        <div class="stars-row" data-target="bus">
+                            <button type="button" class="star-btn" data-val="1">★</button>
+                            <button type="button" class="star-btn" data-val="2">★</button>
+                            <button type="button" class="star-btn" data-val="3">★</button>
+                            <button type="button" class="star-btn" data-val="4">★</button>
+                            <button type="button" class="star-btn" data-val="5">★</button>
+                        </div>
+                        <textarea id="note-bus" rows="2" placeholder="ملاحظات عن الباص (اختياري)..."></textarea>
+                    </div>
+
+                    <div id="fb-message" class="msg-box hidden"></div>
+
+                    <button type="submit" class="btn-primary">إرسال التقييم</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== صفحة الأدمن ==================== -->
+        <section id="page-admin" class="hidden">
+            <!-- شاشة تسجيل الدخول -->
+            <div id="admin-login-card" class="card login-card">
+                <div class="card-head center">
+                    <h2>دخول لوحة التحكم</h2>
+                    <p>أدخل كلمة المرور لإدارة التقييمات وتعديل القوائم</p>
+                </div>
+                <form id="admin-login-form">
+                    <div class="field-group">
+                        <label for="admin-pass-input">كلمة المرور</label>
+                        <input type="password" id="admin-pass-input" placeholder="••••••••" required>
+                    </div>
+                    <div id="admin-login-msg" class="msg-box err hidden"></div>
+                    <button type="submit" class="btn-primary">دخول</button>
+                </form>
+            </div>
+
+            <!-- محتوى لوحة التحكم بعد الدخول -->
+            <div id="admin-dashboard" class="hidden">
+                <div class="admin-topbar card">
+                    <div>
+                        <h2 style="margin:0;">لوحة تحكم FAST BUS</h2>
+                        <p class="muted-small">متابعة التقييمات وتعديل القوائم وكلمة المرور</p>
+                    </div>
+                    <button type="button" id="admin-logout-btn" class="btn-danger-outline">تسجيل خروج</button>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="stats-grid">
+                    <div class="stat-card card">
+                        <span class="stat-label">إجمالي التقييمات</span>
+                        <strong id="stat-total" class="stat-value">0</strong>
+                    </div>
+                    <div class="stat-card card">
+                        <span class="stat-label">مشرف الخط</span>
+                        <strong id="stat-supervisor" class="stat-value">0.0 ★</strong>
+                    </div>
+                    <div class="stat-card card">
+                        <span class="stat-label">التزام المواعيد</span>
+                        <strong id="stat-punctuality" class="stat-value">0.0 ★</strong>
+                    </div>
+                    <div class="stat-card card">
+                        <span class="stat-label">تقييم الباصات</span>
+                        <strong id="stat-bus" class="stat-value">0.0 ★</strong>
+                    </div>
+                </div>
+
+                <!-- تبويبات داخل الأدمن -->
+                <div class="admin-subtabs">
+                    <button type="button" class="subtab-btn active" data-sub="reviews">التقييمات الواردة</button>
+                    <button type="button" class="subtab-btn" data-sub="lists">تعديل القوائم المنسدلة</button>
+                    <button type="button" class="subtab-btn" data-sub="settings">تغيير الباسورد</button>
+                </div>
+
+                <!-- تبويب 1: التقييمات -->
+                <div id="sub-reviews" class="card">
+                    <div class="list-head">
+                        <h3>التقييمات المسجلة</h3>
+                        <div class="filters-inline">
+                            <select id="admin-filter-route">
+                                <option value="all">كل الخطوط</option>
+                            </select>
+                            <button type="button" id="clear-all-btn" class="btn-danger-outline small">مسح الكل</button>
+                        </div>
+                    </div>
+                    <div id="admin-reviews-list" class="reviews-list"></div>
+                </div>
+
+                <!-- تبويب 2: تعديل القوائم المنسدلة -->
+                <div id="sub-lists" class="card hidden">
+                    <div class="card-head">
+                        <h3>تعديل خيارات القوائم المنسدلة</h3>
+                        <p>اختر القائمة اللي عايز تعدلها، ثم أضف أو احذف أي عنصر وبيتحفظ فوراً في نموذج التقييم</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="list-selector">اختر القائمة:</label>
+                        <select id="list-selector">
+                            <option value="roles">مين بيقيمنا ؟</option>
+                            <option value="colleges">الكلية</option>
+                            <option value="years">الفرقة</option>
+                            <option value="subscriptions">الاشتراك</option>
+                            <option value="routes">الخط</option>
+                        </select>
+                    </div>
+
+                    <form id="add-option-form" class="add-option-row">
+                        <input type="text" id="new-option-input" placeholder="اكتب اسم الخيار الجديد..." required>
+                        <button type="submit" class="btn-primary small-btn">إضافة</button>
+                    </form>
+
+                    <div id="options-list" class="options-list"></div>
+                </div>
+
+                <!-- تبويب 3: تغيير كلمة المرور -->
+                <div id="sub-settings" class="card hidden">
+                    <div class="card-head">
+                        <h3>تغيير كلمة مرور الأدمن</h3>
+                        <p>الكلمة الافتراضية الحالية هي Amer1975</p>
+                    </div>
+                    <form id="change-pass-form">
+                        <div class="field-group">
+                            <label for="current-pass">كلمة المرور الحالية</label>
+                            <input type="password" id="current-pass" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="new-pass">كلمة المرور الجديدة</label>
+                            <input type="password" id="new-pass" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="confirm-pass">تأكيد كلمة المرور الجديدة</label>
+                            <input type="password" id="confirm-pass" required>
+                        </div>
+                        <div id="pass-msg" class="msg-box hidden"></div>
+                        <button type="submit" class="btn-primary">حفظ كلمة المرور الجديدة</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
